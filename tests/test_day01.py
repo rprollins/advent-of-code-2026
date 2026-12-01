@@ -1,11 +1,19 @@
 import pytest
 
-from advent_of_code_2026.day01 import main, solution
+from advent_of_code_2026.day01 import inputs_from_file, main, solution
 
 
 @pytest.fixture()
 def input_list():
     return [1, 1, 2, 3, 4, 4, 4, 5, 6, 7, 7, 8, 9]
+
+
+@pytest.fixture()
+def input_file(tmp_path, input_list):
+    filepath = tmp_path / "input.txt"
+    with open(filepath, "w") as fs:
+        fs.writelines(f"{n}\n" for n in input_list)
+    return filepath
 
 
 def test_main():
@@ -15,3 +23,7 @@ def test_main():
 @pytest.mark.parametrize("n,result", [(1, 4), (2, 4), (3, 28)])
 def test_solution(input_list, n, result):
     assert solution(input_list, n) == result
+
+
+def test_inputs(input_file, input_list):
+    assert list(inputs_from_file(input_file)) == input_list
