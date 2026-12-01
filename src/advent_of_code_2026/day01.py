@@ -1,3 +1,4 @@
+from argparse import ArgumentParser
 from collections import Counter
 from functools import reduce
 from operator import mul
@@ -15,5 +16,15 @@ def solution(input: Iterable[int], n: int) -> int:
     return reduce(mul, [x[0] for x in Counter(input).most_common(n)])
 
 
-def main() -> None:
-    print("Hello from advent-of-code-2026!")
+def main() -> int:
+    parser = ArgumentParser()
+    parser.add_argument("n", type=int)
+    parser.add_argument("file", type=Path)
+
+    args = parser.parse_args()
+
+    numbers = inputs_from_file(args.file)
+    result = solution(numbers, args.n)
+
+    print(result)
+    return 0
