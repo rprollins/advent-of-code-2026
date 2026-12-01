@@ -16,8 +16,12 @@ def input_file(tmp_path, input_list):
     return filepath
 
 
-def test_main():
-    assert main() is None
+def test_main(input_file, monkeypatch, capsys):
+    monkeypatch.setattr("sys.argv", ["day01", str(3), str(input_file)])
+    exit_code = main()
+    captured = capsys.readouterr()
+    assert exit_code == 0
+    assert captured.out == "28\n"
 
 
 @pytest.mark.parametrize("n,result", [(1, 4), (2, 4), (3, 28)])
