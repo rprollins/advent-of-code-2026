@@ -30,13 +30,17 @@ def solution_least_common(input: Iterable[int], n: int) -> int:
 
 def main() -> int:
     parser = ArgumentParser()
+    parser.add_argument("order", choices=["most_common", "least_common"])
     parser.add_argument("n", type=int)
     parser.add_argument("file", type=Path)
 
     args = parser.parse_args()
 
     numbers = inputs_from_file(args.file)
-    result = solution_most_common(numbers, args.n)
+    if args.order == "most_common":
+        result = solution_most_common(numbers, args.n)
+    if args.order == "least_common":
+        result = solution_least_common(numbers, args.n)
 
     print(result)
     return 0
