@@ -1,11 +1,16 @@
 import pytest
 
-from advent_of_code_2026.day01 import inputs_from_file, main, solution
+from advent_of_code_2026.day01 import (
+    inputs_from_file,
+    main,
+    solution_least_common,
+    solution_most_common,
+)
 
 
 @pytest.fixture()
 def input_list():
-    return [1, 1, 2, 3, 4, 4, 4, 5, 6, 7, 7, 8, 9]
+    return [1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 5]
 
 
 @pytest.fixture()
@@ -21,12 +26,17 @@ def test_main(input_file, monkeypatch, capsys):
     exit_code = main()
     captured = capsys.readouterr()
     assert exit_code == 0
-    assert captured.out == "28\n"
+    assert captured.out == "60\n"
 
 
-@pytest.mark.parametrize("n,result", [(1, 4), (2, 4), (3, 28)])
-def test_solution(input_list, n, result):
-    assert solution(input_list, n) == result
+@pytest.mark.parametrize("n,result", [(1, 5), (2, 20), (3, 60)])
+def test_solution_most_common(input_list, n, result):
+    assert solution_most_common(input_list, n) == result
+
+
+@pytest.mark.parametrize("n,result", [(1, 1), (2, 2), (3, 6)])
+def test_solution_least_common(input_list, n, result):
+    assert solution_least_common(input_list, n) == result
 
 
 def test_inputs(input_file, input_list):
