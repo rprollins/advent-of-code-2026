@@ -12,8 +12,20 @@ def inputs_from_file(filepath: Path) -> Iterable[int]:
             yield int(line)
 
 
-def solution(input: Iterable[int], n: int) -> int:
-    return reduce(mul, [x[0] for x in Counter(input).most_common(n)])
+def _solution(input: Iterable[int], n: int, reverse: bool) -> int:
+    counter = Counter(input)
+    most_common = [
+        x for x, _ in sorted(counter.items(), key=lambda x: x[1], reverse=reverse)
+    ]
+    return reduce(mul, most_common[:n])
+
+
+def solution_most_common(input: Iterable[int], n: int) -> int:
+    return _solution(input, n, reverse=True)
+
+
+def solution_least_common(input: Iterable[int], n: int) -> int:
+    return _solution(input, n, reverse=False)
 
 
 def main() -> int:
@@ -24,7 +36,7 @@ def main() -> int:
     args = parser.parse_args()
 
     numbers = inputs_from_file(args.file)
-    result = solution(numbers, args.n)
+    result = solution_most_common(numbers, args.n)
 
     print(result)
     return 0
