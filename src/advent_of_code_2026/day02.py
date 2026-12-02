@@ -70,6 +70,8 @@ def main() -> int:
     robot = Robot()
     for w in waypoints_from_file(args.file):
         robot.move(w)
+    maximum = maximum_distance(waypoints_from_file(args.file))
 
     print(robot.distance)
+    print(maximum)
     return 0
