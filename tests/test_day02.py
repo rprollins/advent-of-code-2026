@@ -1,6 +1,6 @@
 import pytest
 
-from advent_of_code_2026.day02 import distance, Robot, Waypoint
+from advent_of_code_2026.day02 import distance, waypoints_from_file, Robot, Waypoint
 
 
 @pytest.mark.parametrize(
@@ -81,3 +81,21 @@ def test_move_robot(waypoints, waypoint, distance):
         robot.move(w)
     assert robot.waypoint == waypoint
     assert robot.distance == distance
+
+
+@pytest.fixture
+def input_file(tmp_path):
+    filepath = tmp_path / "input.txt"
+    with open(filepath, "w") as fs:
+        fs.write("obbvb")
+    return filepath
+
+
+def test_waypoints_from_file(input_file):
+    assert list(waypoints_from_file(input_file)) == [
+        Waypoint.ORANGE,
+        Waypoint.BLUE,
+        Waypoint.BLUE,
+        Waypoint.VIOLET,
+        Waypoint.BLUE,
+    ]
