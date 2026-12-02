@@ -1,6 +1,8 @@
 from argparse import ArgumentParser
+from collections import Counter
 from dataclasses import dataclass
 from enum import IntEnum
+from functools import lru_cache, partial
 from pathlib import Path
 from typing import Iterable
 
@@ -14,6 +16,7 @@ class Waypoint(IntEnum):
     VIOLET = 5
 
 
+@lru_cache()
 def distance(start: Waypoint, end: Waypoint):
     return 1 + (5 + end - start) % 6
 
@@ -26,6 +29,21 @@ class Robot:
     def move(self, waypoint: Waypoint) -> None:
         self.distance += distance(self.waypoint, waypoint)
         self.waypoint = waypoint
+
+
+def maximum_distance(waypoints: Iterable[Waypoint]) -> int:
+    waypoint = Waypoint.RED
+    counts = Counter(waypoints)
+    total_distance = 0
+    while counts:
+        next_waypoint = max(counts, key=lambda x: distance(waypoint, x))
+        next_count = counts[next_waypoint]
+        total_distance += distance(waypoint, next_waypoint) + (
+            next_count - 1
+        ) * distance(next_waypoint, next_waypoint)
+        waypoint = next_waypoint
+        del counts[next_waypoint]
+    return total_distance
 
 
 _FROM_FILE = {
