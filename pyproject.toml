@@ -11,6 +11,7 @@ dependencies = []
 
 [project.scripts]
 day01 = "advent_of_code_2026.day01:main"
+day02 = "advent_of_code_2026.day02:main"
 
 [build-system]
 requires = ["uv_build>=0.13.5,<0.14.0"]

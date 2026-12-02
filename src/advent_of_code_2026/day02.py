@@ -1,3 +1,4 @@
+from argparse import ArgumentParser
 from dataclasses import dataclass
 from enum import IntEnum
 from pathlib import Path
@@ -40,3 +41,17 @@ _FROM_FILE = {
 def waypoints_from_file(filepath: Path) -> Iterable[Waypoint]:
     with open(filepath, "r") as fs:
         return [_FROM_FILE[c] for c in fs.readline()]
+
+
+def main() -> int:
+    parser = ArgumentParser()
+    parser.add_argument("file", type=Path)
+
+    args = parser.parse_args()
+
+    robot = Robot()
+    for w in waypoints_from_file(args.file):
+        robot.move(w)
+
+    print(robot.distance)
+    return 0
