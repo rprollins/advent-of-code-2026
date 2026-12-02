@@ -1,3 +1,4 @@
+from dataclasses import dataclass
 from enum import IntEnum
 
 
@@ -12,3 +13,13 @@ class Waypoint(IntEnum):
 
 def distance(start: Waypoint, end: Waypoint):
     return 1 + (5 + end - start) % 6
+
+
+@dataclass
+class Robot:
+    waypoint: Waypoint = Waypoint.RED
+    distance: int = 0
+
+    def move(self, waypoint: Waypoint) -> None:
+        self.distance += distance(self.waypoint, waypoint)
+        self.waypoint = waypoint
