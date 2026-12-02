@@ -1,6 +1,12 @@
 import pytest
 
-from advent_of_code_2026.day02 import distance, waypoints_from_file, Robot, Waypoint
+from advent_of_code_2026.day02 import (
+    distance,
+    main,
+    waypoints_from_file,
+    Robot,
+    Waypoint,
+)
 
 
 @pytest.mark.parametrize(
@@ -99,3 +105,11 @@ def test_waypoints_from_file(input_file):
         Waypoint.VIOLET,
         Waypoint.BLUE,
     ]
+
+
+def test_main(input_file, monkeypatch, capsys):
+    monkeypatch.setattr("sys.argv", ["day02", str(input_file)])
+    exit_code = main()
+    captured = capsys.readouterr()
+    assert exit_code == 0
+    assert captured.out == "16\n"
