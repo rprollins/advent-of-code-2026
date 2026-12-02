@@ -118,4 +118,4 @@ def test_main(input_file, monkeypatch, capsys):
     exit_code = main()
     captured = capsys.readouterr()
     assert exit_code == 0
-    assert captured.out == "16\n"
+    assert captured.out == "16\n25\n"
