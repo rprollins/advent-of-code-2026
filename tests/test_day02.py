@@ -1,6 +1,6 @@
 import pytest
 
-from advent_of_code_2026.day02 import distance, Waypoint
+from advent_of_code_2026.day02 import distance, Robot, Waypoint
 
 
 @pytest.mark.parametrize(
@@ -21,3 +21,63 @@ def test_distance(start, distances):
     assert distance(start, Waypoint.GREEN) == distances[3]
     assert distance(start, Waypoint.BLUE) == distances[4]
     assert distance(start, Waypoint.VIOLET) == distances[5]
+
+
+@pytest.mark.parametrize(
+    "waypoints,waypoint,distance",
+    [
+        (
+            [
+                Waypoint.ORANGE,
+                Waypoint.BLUE,
+                Waypoint.BLUE,
+                Waypoint.VIOLET,
+                Waypoint.BLUE,
+            ],
+            Waypoint.BLUE,
+            16,
+        ),
+        (
+            [
+                Waypoint.RED,
+                Waypoint.ORANGE,
+                Waypoint.YELLOW,
+                Waypoint.GREEN,
+                Waypoint.BLUE,
+                Waypoint.VIOLET,
+            ],
+            Waypoint.VIOLET,
+            11,
+        ),
+        (
+            [
+                Waypoint.VIOLET,
+                Waypoint.BLUE,
+                Waypoint.GREEN,
+                Waypoint.YELLOW,
+                Waypoint.ORANGE,
+                Waypoint.RED,
+            ],
+            Waypoint.RED,
+            30,
+        ),
+        (
+            [
+                Waypoint.VIOLET,
+                Waypoint.VIOLET,
+                Waypoint.VIOLET,
+                Waypoint.VIOLET,
+                Waypoint.VIOLET,
+                Waypoint.VIOLET,
+            ],
+            Waypoint.VIOLET,
+            35,
+        ),
+    ],
+)
+def test_move_robot(waypoints, waypoint, distance):
+    robot = Robot()
+    for w in waypoints:
+        robot.move(w)
+    assert robot.waypoint == waypoint
+    assert robot.distance == distance
