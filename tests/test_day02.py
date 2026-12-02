@@ -93,7 +93,7 @@ def test_move_robot(waypoints, waypoint, distance):
 def input_file(tmp_path):
     filepath = tmp_path / "input.txt"
     with open(filepath, "w") as fs:
-        fs.write("obbvb")
+        fs.write("obbvb\n")
     return filepath
 
 

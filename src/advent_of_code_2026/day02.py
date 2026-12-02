@@ -40,7 +40,7 @@ _FROM_FILE = {
 
 def waypoints_from_file(filepath: Path) -> Iterable[Waypoint]:
     with open(filepath, "r") as fs:
-        return [_FROM_FILE[c] for c in fs.readline()]
+        return [_FROM_FILE[c] for c in fs.readline() if c != "\n"]
 
 
 def main() -> int:
