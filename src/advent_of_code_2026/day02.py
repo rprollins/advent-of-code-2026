@@ -1,5 +1,7 @@
 from dataclasses import dataclass
 from enum import IntEnum
+from pathlib import Path
+from typing import Iterable
 
 
 class Waypoint(IntEnum):
@@ -23,3 +25,18 @@ class Robot:
     def move(self, waypoint: Waypoint) -> None:
         self.distance += distance(self.waypoint, waypoint)
         self.waypoint = waypoint
+
+
+_FROM_FILE = {
+    "r": Waypoint.RED,
+    "o": Waypoint.ORANGE,
+    "y": Waypoint.YELLOW,
+    "g": Waypoint.GREEN,
+    "b": Waypoint.BLUE,
+    "v": Waypoint.VIOLET,
+}
+
+
+def waypoints_from_file(filepath: Path) -> Iterable[Waypoint]:
+    with open(filepath, "r") as fs:
+        return [_FROM_FILE[c] for c in fs.readline()]
