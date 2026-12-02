@@ -3,6 +3,7 @@ import pytest
 from advent_of_code_2026.day02 import (
     distance,
     main,
+    maximum_distance,
     waypoints_from_file,
     Robot,
     Waypoint,
@@ -29,64 +30,69 @@ def test_distance(start, distances):
     assert distance(start, Waypoint.VIOLET) == distances[5]
 
 
-@pytest.mark.parametrize(
-    "waypoints,waypoint,distance",
-    [
-        (
-            [
-                Waypoint.ORANGE,
-                Waypoint.BLUE,
-                Waypoint.BLUE,
-                Waypoint.VIOLET,
-                Waypoint.BLUE,
-            ],
+test_cases = [
+    (
+        [
+            Waypoint.ORANGE,
             Waypoint.BLUE,
-            16,
-        ),
-        (
-            [
-                Waypoint.RED,
-                Waypoint.ORANGE,
-                Waypoint.YELLOW,
-                Waypoint.GREEN,
-                Waypoint.BLUE,
-                Waypoint.VIOLET,
-            ],
+            Waypoint.BLUE,
             Waypoint.VIOLET,
-            11,
-        ),
-        (
-            [
-                Waypoint.VIOLET,
-                Waypoint.BLUE,
-                Waypoint.GREEN,
-                Waypoint.YELLOW,
-                Waypoint.ORANGE,
-                Waypoint.RED,
-            ],
+            Waypoint.BLUE,
+        ],
+        16,
+        25,
+    ),
+    (
+        [
             Waypoint.RED,
-            30,
-        ),
-        (
-            [
-                Waypoint.VIOLET,
-                Waypoint.VIOLET,
-                Waypoint.VIOLET,
-                Waypoint.VIOLET,
-                Waypoint.VIOLET,
-                Waypoint.VIOLET,
-            ],
+            Waypoint.ORANGE,
+            Waypoint.YELLOW,
+            Waypoint.GREEN,
+            Waypoint.BLUE,
             Waypoint.VIOLET,
-            35,
-        ),
-    ],
-)
-def test_move_robot(waypoints, waypoint, distance):
+        ],
+        11,
+        31,
+    ),
+    (
+        [
+            Waypoint.VIOLET,
+            Waypoint.BLUE,
+            Waypoint.GREEN,
+            Waypoint.YELLOW,
+            Waypoint.ORANGE,
+            Waypoint.RED,
+        ],
+        30,
+        31,
+    ),
+    (
+        [
+            Waypoint.VIOLET,
+            Waypoint.VIOLET,
+            Waypoint.VIOLET,
+            Waypoint.VIOLET,
+            Waypoint.VIOLET,
+            Waypoint.VIOLET,
+        ],
+        35,
+        35,
+    ),
+]
+
+
+@pytest.mark.parametrize("waypoints,distance", [(c[0], c[1]) for c in test_cases])
+def test_move_robot(waypoints, distance):
     robot = Robot()
     for w in waypoints:
         robot.move(w)
-    assert robot.waypoint == waypoint
+    assert robot.waypoint == waypoints[-1]
     assert robot.distance == distance
+
+
+@pytest.mark.parametrize("waypoints,distance", [(c[0], c[2]) for c in test_cases])
+def test_maximum_distance(waypoints, distance):
+    assert maximum_distance(waypoints) == distance
 
 
 @pytest.fixture
